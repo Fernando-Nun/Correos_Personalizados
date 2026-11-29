@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELECTO | Simulador de Envíos Masivos (100 Contactos)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        body { background: #0b1120; color: #f8fafc; min-height: 100vh; display: flex; flex-direction: column; }
+        
+        /* Top Navigation Header */
+        header {
+            background: #0f172a;
+            border-bottom: 1px solid #1e293b;
+            padding: 14px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .badge {
+            background: #2563eb;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+        .brand-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        /* Subjects Info Box */
+        .subjects-panel {
+            background: #0f172a;
+            border-bottom: 1px solid #1e293b;
+            padding: 10px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 12px;
+        }
+        .subject-pill {
+            background: #1e293b;
+            border-radius: 6px;
+            padding: 5px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .subject-tag {
+            background: #2563eb;
+            color: #fff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        .subject-tag.alt { background: #64748b; }
+        .subject-tag.preheader { background: #059669; }
+
+        /* Workspace Layout */
+        .workspace {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            height: calc(100vh - 120px);
+        }
+
+        /* Left Sidebar: 100 Database Contacts */
+        .sidebar {
+            width: 340px;
+            background: #0f172a;
+            border-right: 1px solid #1e293b;
+            display: flex;
+            flex-direction: column;
+        }
+        .sidebar-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid #1e293b;
+            background: #131d31;
+        }
+        .sidebar-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #f8fafc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .db-badge {
+            background: #1e3a8a;
+            color: #93c5fd;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        .search-box {
+            margin-top: 10px;
+            width: 100%;
+            background: #0b1120;
+            border: 1px solid #334155;
+            padding: 6px 10px;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 12px;
+            outline: none;
+        }
+        .contacts-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+        .contact-item {
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1px solid transparent;
+        }
+        .contact-item:hover {
+            background: #1e293b;
+        }
+        .contact-item.active {
+            background: #1e293b;
+            border-color: #2563eb;
+        }
+        .contact-item.is-real {
+            background: rgba(37, 99, 235, 0.15);
+            border-color: #3b82f6;
+        }
+        .contact-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+        .real-pill {
+            background: #2563eb;
+            color: #fff;
+            font-size: 9px;
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+        .fake-pill {
+            background: #334155;
+            color: #94a3b8;
+            font-size: 9px;
+            padding: 1px 5px;
+            border-radius: 3px;
+        }
+        .contact-email {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .contact-meta {
+            font-size: 10px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        /* Right Preview Section */
+        .preview-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #0b1120;
+            overflow: hidden;
+        }
+        .preview-controls {
+            padding: 12px 24px;
+            background: #131d31;
+            border-bottom: 1px solid #1e293b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .current-recipient-info {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+        .btn-toggle {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: #cbd5e1;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .btn-toggle.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+        .preview-stage {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .device-frame {
+            background: #ffffff;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: width 0.3s ease;
+            width: 650px;
+            border: 1px solid #334155;
+        }
+        .device-frame.mobile {
+            width: 375px;
+            border-radius: 28px;
+            border: 8px solid #334155;
+        }
+        iframe {
+            width: 100%;
+            height: 850px;
+            border: none;
+            display: block;
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <span class="badge">ELECTO</span>
+            <span class="brand-title">Simulador de Base de Datos (100 Contactos Territoriales)</span>
+        </div>
+        <div style="font-size: 12px; color: #94a3b8;">
+            99 Ficticios &bull; 1 Correo de Prueba Real para tu Teléfono
+        </div>
+    </header>
+
+    <!-- Subjects info -->
+    <div class="subjects-panel">
+        <div class="subject-pill">
+            <span class="subject-tag">ASUNTO A (Recomendado)</span>
+            <span>Lic., lo que le faltó en su campaña pasada ahora existe</span>
+        </div>
+        <div class="subject-pill">
+            <span class="subject-tag alt">ASUNTO B</span>
+            <span>¿Su estructura es real o solo está cobrando?</span>
+        </div>
+        <div class="subject-pill">
+            <span class="subject-tag preheader">PREHEADER</span>
+            <span>Validación sin costo de plataforma de 1 seccional en 7 días. Usted decide con evidencia.</span>
+        </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+        
+        <!-- Left: 100 Database Contacts -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <span>Base de Datos</span>
+                    <span class="db-badge">100 Registros</span>
+                </div>
+                <input type="text" id="searchBox" class="search-box" placeholder="Buscar por nombre o correo..." oninput="filterContacts()">
+            </div>
+            <div class="contacts-list" id="contactsList">
+                <!-- Se llena dinámicamente con JavaScript -->
+            </div>
+        </div>
+
+        <!-- Right: Email Preview -->
+        <div class="preview-area">
+            <div class="preview-controls">
+                <div class="current-recipient-info" id="recipientBadge">
+                    Mostrando correo para: <strong>Cargando...</strong>
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn-toggle active" id="btnDesktop" onclick="setDevice('desktop')">🖥️ Escritorio (600px)</button>
+                    <button class="btn-toggle" id="btnMobile" onclick="setDevice('mobile')">📱 Celular (375px)</button>
+                </div>
+            </div>
+
+            <div class="preview-stage">
+                <div class="device-frame" id="deviceFrame">
+                    <iframe id="emailFrame" sandbox="allow-same-origin allow-popups"></iframe>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Template Source embebido -->
+    <textarea id="rawTemplateSource" style="display:none;">
+<!DOCTYPE html>
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+    <meta name="x-apple-disable-message-reformatting">
+    <title>ELECTO | Validación Territorial</title>
+    <!--[if mso]>
+    <noscript>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+    </noscript>
+    <![endif]-->
+    <style type="text/css">
+        body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+        table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+        img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+        body { margin: 0; padding: 0; width: 100% !important; min-width: 100%; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; }
+        a { color: #2563eb; text-decoration: underline; }
+        .btn-primary:hover { background-color: #1d4ed8 !important; }
+        @media only screen and (max-width: 620px) {
+            .mobile-container { width: 100% !important; max-width: 100% !important; padding-left: 12px !important; padding-right: 12px !important; }
+            .mobile-padding { padding-left: 20px !important; padding-right: 20px !important; padding-top: 24px !important; padding-bottom: 24px !important; }
+            .mobile-h1 { font-size: 22px !important; line-height: 28px !important; }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f1f5f9; -webkit-font-smoothing: antialiased;">
+
+    <div style="display: none; font-size: 1px; color: #f1f5f9; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all;">
+        Validación sin costo de plataforma de 1 seccional en 7 días. Usted decide con evidencia.
+    </div>
+    <div style="display: none; max-height: 0px; overflow: hidden; mso-hide: all;">
+        &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
+    </div>
+
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f1f5f9; table-layout: fixed;">
+        <tr>
+            <td align="center" style="padding-top: 32px; padding-bottom: 40px; padding-left: 10px; padding-right: 10px;">
+
+                <table role="presentation" class="mobile-container" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0;">
+                    
+                    <tr>
+                        <td style="background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%); height: 6px; font-size: 0; line-height: 0;">&nbsp;</td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 28px 40px 20px 40px; border-bottom: 1px solid #f1f5f9;" class="mobile-padding">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                <tr>
+                                    <td align="left" valign="middle">
+                                        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td style="background-color: #0f172a; color: #ffffff; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 900; letter-spacing: 2px; padding: 6px 12px; border-radius: 6px; text-transform: uppercase;">
+                                                    ELECTO
+                                                </td>
+                                                <td style="padding-left: 12px; color: #64748b; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; font-family: 'Segoe UI', Helvetica, Arial, sans-serif;">
+                                                    Verificación &amp; Auditoría Territorial
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                    <td align="right" valign="middle" style="color: #94a3b8; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-family: 'Segoe UI', Helvetica, Arial, sans-serif;">
+                                        CONFIDENCIAL
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 36px 40px 28px 40px;" class="mobile-padding">
+                            
+                            <p style="margin: 0 0 24px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 19px; line-height: 26px; font-weight: 700; color: #0f172a;">
+                                Lic. <span style="color: #1e3a8a;">{{NOMBRE}}</span>,
+                            </p>
+
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #fff1f2; border-left: 4px solid #e11d48; border-radius: 8px; margin-bottom: 28px;">
+                                <tr>
+                                    <td style="padding: 18px 20px;">
+                                        <p style="margin: 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 24px; color: #881337; font-weight: 700;">
+                                            El 40% de la estructura es simulación.
+                                        </p>
+                                        <p style="margin: 6px 0 0 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 22px; color: #9f1239; font-weight: 500;">
+                                            Y lo está pagando usted.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <p style="margin: 0 0 16px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 25px; color: #334155;">
+                                En campañas y operaciones en territorio, los reportes en papel y hojas de cálculo se prestan a inflar números que no existen al momento de la movilización.
+                            </p>
+
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 28px;">
+                                <tr>
+                                    <td style="padding: 20px;">
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td valign="top" style="width: 24px; padding-right: 12px;">
+                                                    <span style="display: inline-block; width: 22px; height: 22px; background-color: #2563eb; color: #ffffff; border-radius: 50%; text-align: center; font-size: 13px; line-height: 22px; font-weight: bold;">&#10003;</span>
+                                                </td>
+                                                <td valign="top" style="font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 23px; color: #0f172a;">
+                                                    <strong>ELECTO verifica con foto y GPS</strong> en tiempo real, no con listas en Excel ni firmas en papel.
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: 10px; margin-bottom: 30px; border: 1px solid #334155;">
+                                <tr>
+                                    <td style="padding: 24px 26px;">
+                                        <p style="margin: 0 0 8px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #38bdf8;">
+                                            PROPUESTA DE VALOR DIRECTA
+                                        </p>
+                                        <h2 class="mobile-h1" style="margin: 0 0 10px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 19px; line-height: 25px; color: #ffffff; font-weight: 700;">
+                                            Prueba piloto de 7 días en 1 seccional
+                                        </h2>
+                                        <p style="margin: 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 22px; color: #cbd5e1;">
+                                            <strong style="color: #ffffff;">Sin costo de plataforma</strong> y con acuerdo firmado antes de arrancar para su total certeza jurídica y operativa.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 32px;">
+                                <tr>
+                                    <td align="center">
+                                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
+                                            <tr>
+                                                <td align="center" style="background-color: #2563eb; border-radius: 8px;">
+                                                    <a href="{{CTA_URL}}" class="btn-primary" target="_blank" style="display: inline-block; padding: 16px 28px; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 8px; border: 1px solid #2563eb; text-align: center; line-height: 1.2;">
+                                                        Quiero mi validación sin costo de plataforma &rarr;
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 28px;">
+                                <tr>
+                                    <td style="border-top: 1px dashed #cbd5e1; padding-top: 22px;">
+                                        <p style="margin: 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: #0f172a; font-weight: 600; text-align: center; font-style: italic;">
+                                            &ldquo;Nosotros verificamos, usted decide con evidencia.&rdquo;
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                <tr>
+                                    <td style="padding: 20px 22px;">
+                                        <p style="margin: 0 0 4px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 800; color: #0f172a;">
+                                            Equipo ELECTO
+                                        </p>
+                                        <p style="margin: 0 0 14px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; color: #64748b;">
+                                            Tecnología y Auditoría Territorial
+                                        </p>
+                                        
+                                        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                                            <tr>
+                                                <td valign="middle" style="padding-right: 14px;">
+                                                    <a href="{{WHATSAPP_URL}}" target="_blank" style="display: inline-block; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; color: #15803d; text-decoration: none; background-color: #dcfce7; padding: 7px 12px; border-radius: 6px; border: 1px solid #bbf7d0;">
+                                                        &#128172; Escribir por WhatsApp
+                                                    </a>
+                                                </td>
+                                                <td valign="middle">
+                                                    <a href="{{ONEPAGER_URL}}" target="_blank" style="display: inline-block; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; color: #2563eb; text-decoration: none; background-color: #eff6ff; padding: 7px 12px; border-radius: 6px; border: 1px solid #bfdbfe;">
+                                                        &#128196; Ver One-Pager
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </table>
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="background-color: #0f172a; padding: 26px 40px; color: #94a3b8; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; line-height: 18px;" class="mobile-padding">
+                            <p style="margin: 0 0 10px 0; color: #cbd5e1; font-weight: 600;">
+                                ELECTO &copy; 2026. Todos los derechos reservados.
+                            </p>
+                            <p style="margin: 0 0 12px 0; color: #94a3b8;">
+                                Este mensaje se dirige a personas con responsabilidades directivas y de coordinación territorial. Si no desea recibir más información técnica o propuestas de auditoría territorial, puede 
+                                <a href="{{UNSUBSCRIBE_URL}}" target="_blank" style="color: #38bdf8; text-decoration: underline;">darse de baja aquí</a>.
+                            </p>
+                            <p style="margin: 0; color: #64748b; font-size: 11px;">
+                                Identificador de envío confidencial: {{RECIPIENT_ID}}
+                            </p>
+                        </td>
+                    </tr>
+
+                </table>
+
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+    </textarea>
+
+    <!-- LISTA DE 100 CONTACTOS DIRECTA PARA QUE FUNCIONE OFFLINE -->
+    <script>
+        const rawTemplate = document.getElementById('rawTemplateSource').value;
+        let contactosDB = [];
+        let selectedIndex = 0;
+
+        // Cargar contactos embebidos o desde contactos.json si hay servidor
+        fetch('contactos.json')
+            .then(res => res.json())
+            .then(data => {
+                contactosDB = data;
+                renderSidebar();
+                selectContact(0);
+            })
+            .catch(err => {
+                // Fallback embebido de contactos si se abre en file:// sin servidor
+                generarFallbackContactos();
+                renderSidebar();
+                selectContact(0);
+            });
+
+        function generarFallbackContactos() {
+            contactosDB = [
+                { id: 1, nombre: "Juan", apellidos: "Prueba Real", email: "tu_correo@gmail.com", seccional: 1001, cargo: "Coordinador Territorial", es_prueba_real: 1 },
+                { id: 2, nombre: "Sofía", apellidos: "González", email: "sofia.gonzalez2@campana2026.org", seccional: 1240, cargo: "Coordinadora Seccional", es_prueba_real: 0 },
+                { id: 3, nombre: "Carlos", apellidos: "Hernández", email: "carlos.hernandez3@estructura-territorial.mx", seccional: 850, cargo: "Enlace de Estructura", es_prueba_real: 0 },
+                { id: 4, nombre: "María Elena", apellidos: "Martínez", email: "maria.martinez4@enlace-seccional.com", seccional: 2105, cargo: "Delegada Distrital", es_prueba_real: 0 },
+                { id: 5, nombre: "Roberto", apellidos: "Pérez", email: "roberto.perez5@red-operativa.mx", seccional: 412, cargo: "Operador Territorial", es_prueba_real: 0 },
+                { id: 6, nombre: "Gabriela", apellidos: "Ramírez", email: "gabriela.ramirez6@campana2026.org", seccional: 1890, cargo: "Responsable de Zona", es_prueba_real: 0 },
+                { id: 7, nombre: "Alejandro", apellidos: "Flores", email: "alejandro.flores7@estructura-territorial.mx", seccional: 3054, cargo: "Auditor Territorial", es_prueba_real: 0 },
+                { id: 8, nombre: "Patricia", apellidos: "Gómez", email: "patricia.gomez8@enlace-seccional.com", seccional: 1520, cargo: "Coordinadora Seccional", es_prueba_real: 0 },
+                { id: 9, nombre: "Fernando", apellidos: "Morales", email: "fernando.morales9@red-operativa.mx", seccional: 670, cargo: "Enlace de Estructura", es_prueba_real: 0 },
+                { id: 10, nombre: "Verónica", apellidos: "Gutiérrez", email: "veronica.gutierrez10@campana2026.org", seccional: 2890, cargo: "Delegada Distrital", es_prueba_real: 0 }
+            ];
+            // Llenar hasta 100 de forma programática para offline
+            for (let i = 11; i <= 100; i++) {
+                contactosDB.push({
+                    id: i,
+                    nombre: "Licenciado(a) #" + i,
+                    apellidos: "Estructura " + i,
+                    email: "contacto" + i + "@campana2026.org",
+                    seccional: 1000 + i * 15,
+                    cargo: "Operador Seccional",
+                    es_prueba_real: 0
+                });
+            }
+        }
+
+        function renderSidebar(filtro = '') {
+            const listEl = document.getElementById('contactsList');
+            listEl.innerHTML = '';
+
+            const term = filtro.toLowerCase();
+
+            contactosDB.forEach((c, idx) => {
+                const matchName = (c.nombre + ' ' + c.apellidos).toLowerCase().includes(term);
+                const matchEmail = c.email.toLowerCase().includes(term);
+
+                if (!matchName && !matchEmail) return;
+
+                const item = document.createElement('div');
+                item.className = 'contact-item' + (c.es_prueba_real ? ' is-real' : '') + (idx === selectedIndex ? ' active' : '');
+                item.onclick = () => selectContact(idx);
+
+                item.innerHTML = `
+                    <div class="contact-header">
+                        <span>Lic. ${escapeHtml(c.nombre)}</span>
+                        ${c.es_prueba_real ? '<span class="real-pill">Tu Correo Real</span>' : '<span class="fake-pill">Ficticio #' + c.id + '</span>'}
+                    </div>
+                    <div class="contact-email">${escapeHtml(c.email)}</div>
+                    <div class="contact-meta">Seccional ${c.seccional} &bull; ${escapeHtml(c.cargo || 'Operador')}</div>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        function filterContacts() {
+            const term = document.getElementById('searchBox').value;
+            renderSidebar(term);
+        }
+
+        function selectContact(idx) {
+            selectedIndex = idx;
+            const c = contactosDB[idx];
+            if (!c) return;
+
+            document.querySelectorAll('.contact-item').forEach((el, i) => {
+                el.classList.toggle('active', i === idx);
+            });
+
+            // Actualizar etiqueta superior
+            const badge = document.getElementById('recipientBadge');
+            badge.innerHTML = `Mostrando correo personalizado para: <strong>Lic. ${escapeHtml(c.nombre)} ${escapeHtml(c.apellidos || '')}</strong> &lt;${escapeHtml(c.email)}&gt; ${c.es_prueba_real ? '<span style="color:#60a5fa;font-weight:bold;">[DESTINATARIO DE TU TELÉFONO]</span>' : '<span style="color:#94a3b8;">[Ficticio]</span>'}`;
+
+            // Reemplazar tags
+            let rendered = rawTemplate
+                .replace(/{{NOMBRE}}/g, escapeHtml(c.nombre))
+                .replace(/{{CTA_URL}}/g, 'https://electo.mx/validar?id=' + c.id)
+                .replace(/{{WHATSAPP_URL}}/g, 'https://wa.me/5215500000000?text=Hola%20quiero%20conocer%20la%20prueba%20piloto%20de%20ELECTO')
+                .replace(/{{ONEPAGER_URL}}/g, 'https://electo.mx/one-pager.pdf')
+                .replace(/{{UNSUBSCRIBE_URL}}/g, 'https://electo.mx/unsubscribe?id=' + c.id)
+                .replace(/{{RECIPIENT_ID}}/g, 'ELC-SEC' + c.seccional + '-' + c.id);
+
+            const iframe = document.getElementById('emailFrame');
+            iframe.srcdoc = rendered;
+        }
+
+        function setDevice(type) {
+            const frame = document.getElementById('deviceFrame');
+            const btnDesktop = document.getElementById('btnDesktop');
+            const btnMobile = document.getElementById('btnMobile');
+
+            if (type === 'mobile') {
+                frame.classList.add('mobile');
+                btnMobile.classList.add('active');
+                btnDesktop.classList.remove('active');
+            } else {
+                frame.classList.remove('mobile');
+                btnDesktop.classList.add('active');
+                btnMobile.classList.remove('active');
+            }
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+
+</body>
+</html>
