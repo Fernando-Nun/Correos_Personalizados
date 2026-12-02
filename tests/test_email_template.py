@@ -20,6 +20,8 @@ class PlantillaCorreoTests(unittest.TestCase):
         self.assertNotIn("<script", html.lower())
         self.assertIn('<body bgcolor="#1d1d20"', html)
         self.assertIn('width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1d1d20"', html)
+        self.assertIn('bgcolor="#1d1d20" style="background-color:#1d1d20;"', html)
+        self.assertIn('class="outer-pad" bgcolor="#1d1d20" style="padding:0;background-color:#1d1d20 !important;"', html)
         self.assertIn('<meta name="color-scheme" content="light only">', html)
         self.assertIn('<meta name="supported-color-schemes" content="light only">', html)
         self.assertEqual(html.count('href="https://amigos.red/#contacto"'), 2)
