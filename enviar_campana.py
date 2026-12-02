@@ -14,6 +14,7 @@ import smtplib
 import argparse
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.mime.image import MIMEImage
 from datetime import datetime
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -68,17 +69,39 @@ def enviar_correo_smtp(smtp_cfg, destinatario_email, destinatario_nombre, asunto
 
     texto_plano = (
         f"Lic. {destinatario_nombre},\n\n"
-        "El 40% de la estructura es simulación. Y lo está pagando usted.\n\n"
-        "ELECTO verifica con foto y GPS, no con listas en Excel.\n\n"
-        "Oferta: Prueba piloto de 7 días en 1 seccional, sin costo de plataforma, con acuerdo firmado antes de arrancar.\n"
-        "CTA: Quiero mi validación sin costo de plataforma\n\n"
-        "Nosotros verificamos, usted decide con evidencia.\n\n"
+        "Toda tu campaña en la palma de tu mano.\n\n"
+        "ELECTO es la plataforma integral de operación electoral de tu campaña.\n"
+        "Estructura, operación y control en un solo lugar.\n"
+        "Gestión, validación, seguimiento y control con datos fidedignos y georreferencia.\n\n"
+        "Conoce la Plataforma con nuestros expertos y sus más de 250 campañas de experiencia.\n\n"
+        "Nosotros verificamos, tú decides con evidencia.\n\n"
         "Equipo ELECTO\n"
-        "WhatsApp: https://wa.me/5215500000000\n"
-        "One-Pager: https://electo.mx/one-pager.pdf\n"
+        "Tecnología y Auditoría Territorial\n"
+        "Email: contacto@netcity.solutions\n"
     )
     msg.attach(MIMEText(texto_plano, "plain", "utf-8"))
-    msg.attach(MIMEText(html_content, "html", "utf-8"))
+    # Las rutas locales sirven para previsualizar el HTML, pero no existen en
+    # el dispositivo del destinatario. Se incluyen como imágenes CID.
+    contenido_html = MIMEMultipart("related")
+    imagenes = []
+    for nombre in (
+        "electo-logo.png", "campana.jpg", "estructura.png",
+        "operacion.png", "control.png",
+    ):
+        ruta_relativa = f"email_assets/{nombre}"
+        if ruta_relativa not in html_content:
+            continue
+        with open(os.path.join(BASE_DIR, "email_assets", nombre), "rb") as archivo:
+            imagen = MIMEImage(archivo.read())
+        identificador = f"electo-{nombre}"
+        imagen.add_header("Content-ID", f"<{identificador}>")
+        imagen.add_header("Content-Disposition", "inline", filename=nombre)
+        imagenes.append(imagen)
+        html_content = html_content.replace(ruta_relativa, f"cid:{identificador}")
+    contenido_html.attach(MIMEText(html_content, "html", "utf-8"))
+    for imagen in imagenes:
+        contenido_html.attach(imagen)
+    msg.attach(contenido_html)
 
     print(f"   📡 Conectando a {servidor}:{puerto} vía TLS...")
     with smtplib.SMTP(servidor, puerto, timeout=20) as server:

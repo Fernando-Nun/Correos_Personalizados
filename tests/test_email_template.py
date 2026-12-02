@@ -1,0 +1,50 @@
+"""Verifica la plantilla y el mensaje MIME sin contactar ningún servidor SMTP."""
+import re
+import unittest
+from email import message_from_string
+from pathlib import Path
+from unittest.mock import patch
+
+import enviar_campana
+
+
+class PlantillaCorreoTests(unittest.TestCase):
+    def test_variables_y_recursos(self):
+        html = enviar_campana.cargar_plantilla_html()
+        variables = {
+            "NOMBRE", "CTA_URL", "WHATSAPP_URL", "ONEPAGER_URL",
+            "UNSUBSCRIBE_URL", "RECIPIENT_ID",
+        }
+        self.assertEqual(set(re.findall(r"\{\{(\w+)\}\}", html)), variables)
+        for ruta in re.findall(r'src="(email_assets/[^"]+)"', html):
+            self.assertTrue((Path(enviar_campana.BASE_DIR) / ruta).is_file())
+        self.assertNotIn("<script", html.lower())
+
+    @patch("enviar_campana.smtplib.SMTP")
+    def test_envio_incluye_imagenes_embebidas(self, smtp):
+        html = enviar_campana.cargar_plantilla_html()
+        for variable in re.findall(r"\{\{(\w+)\}\}", html):
+            html = html.replace("{{" + variable + "}}", "valor-prueba")
+        enviar_campana.enviar_correo_smtp(
+            {"correo_emisor": "sender@example.invalid", "password_o_token": "test-only"},
+            "recipient@example.invalid", "Prueba", "ELECTO", html,
+        )
+        mensaje = message_from_string(
+            smtp.return_value.__enter__.return_value.sendmail.call_args.args[2]
+        )
+        partes = list(mensaje.walk())
+        contenido = next(p for p in partes if p.get_content_type() == "text/html")
+        renderizado = contenido.get_payload(decode=True).decode("utf-8")
+        imagenes = [p for p in partes if p.get_content_maintype() == "image"]
+        self.assertEqual(len(imagenes), 5)
+        for imagen in imagenes:
+            cid = imagen["Content-ID"].strip("<>")
+            self.assertIn("cid:" + cid, renderizado)
+            self.assertEqual(imagen.get_content_disposition(), "inline")
+        self.assertNotIn('src="email_assets/', renderizado)
+        self.assertNotIn("{{", renderizado)
+        self.assertEqual(mensaje.get_content_type(), "multipart/alternative")
+
+
+if __name__ == "__main__":
+    unittest.main()

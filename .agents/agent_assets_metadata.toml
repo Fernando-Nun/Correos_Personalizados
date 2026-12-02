@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "u9pilXULffDrBLwsx0Ct5"
+uri = "file://screenshots/correo-electo.jpg"
+type = "image"
+title = "Vista previa del correo ELECTO"
+description = "Diseño aplicado a email_template.html a partir de tu referencia."
+logical_id = "2fa7c7f5-8f9c-4db5-8316-e6a169eaa9e3"
+content_hash = "sha256:8b53c0d74735882c6eb23291d932d1766f2a1a6f1f0ebdcb66fd97de5039b252"
+size = 76950
+mtime_ms = 1796230044494
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:a5a3a44a-fa1c-43f7-a7ef-be0737d8d9e9/2fa7c7f5-8f9c-4db5-8316-e6a169eaa9e3/9b38c238-6747-466f-acde-ea77e466efd9"
+storage_version_token = "1796230058319349"
+content_type = "image/jpeg"
