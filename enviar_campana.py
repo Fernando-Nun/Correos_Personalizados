@@ -133,6 +133,41 @@ def enviar_correo_smtp(
         server.sendmail(emisor_email, [destinatario_email], msg.as_string())
 
 
+def seleccionar_contactos_prueba(contactos):
+    """Valida y devuelve exactamente los dos destinatarios marcados para prueba."""
+    if not isinstance(contactos, list):
+        raise ValueError("contactos.json debe contener una lista de contactos.")
+    seleccionados = [
+        dict(contacto)
+        for contacto in contactos
+        if isinstance(contacto, dict) and contacto.get("es_prueba_real") == 1
+    ]
+    if len(seleccionados) != 2:
+        raise ValueError(
+            "El modo de prueba requiere exactamente dos contactos marcados en contactos.json."
+        )
+
+    direcciones = []
+    for contacto in seleccionados:
+        correo = contacto.get("email")
+        if not isinstance(correo, str):
+            raise ValueError("Los dos contactos de prueba deben tener correos válidos.")
+        correo = correo.strip()
+        if (
+            not correo
+            or correo.count("@") != 1
+            or any(ch.isspace() for ch in correo)
+            or "." not in correo.rsplit("@", 1)[1]
+        ):
+            raise ValueError("Los dos contactos de prueba deben tener correos válidos.")
+        contacto["email"] = correo
+        direcciones.append(correo.casefold())
+
+    if len(set(direcciones)) != 2:
+        raise ValueError("Los dos contactos de prueba deben tener correos distintos.")
+    return seleccionados
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Simulador de Envíos Masivos Personalizados ELECTO"
@@ -146,6 +181,11 @@ def main():
     parser.add_argument(
         "--enviar-real", action="store_true", help="Activar envío real vía SMTP"
     )
+    parser.add_argument(
+        "--solo-contactos-prueba",
+        action="store_true",
+        help="Enviar únicamente a los dos contactos marcados en contactos.json",
+    )
     parser.add_argument("--emisor", help="Tu correo emisor SMTP")
     parser.add_argument("--password", help="Tu contraseña o token de aplicación SMTP")
     args = parser.parse_args()
@@ -154,12 +194,26 @@ def main():
     contactos = cargar_contactos()
     plantilla_base = cargar_plantilla_html()
 
-    # Resolver destinatario real
-    dest_cfg = config.get("destinatario_prueba_real", {})
-    email_real = args.correo or dest_cfg.get(
-        "tu_correo", "pon_tu_correo_aqui@gmail.com"
-    )
-    nombre_real = args.nombre or dest_cfg.get("tu_nombre", "Juan")
+    if args.solo_contactos_prueba:
+        if not args.enviar_real:
+            parser.error("--solo-contactos-prueba requiere --enviar-real.")
+        if args.correo or args.nombre:
+            parser.error(
+                "--solo-contactos-prueba no admite --correo ni --nombre; usa los contactos del archivo."
+            )
+        try:
+            contactos = seleccionar_contactos_prueba(contactos)
+        except ValueError as error:
+            parser.error(str(error))
+        email_real = None
+        nombre_real = None
+    else:
+        # Resolver destinatario real de la operación normal.
+        dest_cfg = config.get("destinatario_prueba_real", {})
+        email_real = args.correo or dest_cfg.get(
+            "tu_correo", "pon_tu_correo_aqui@gmail.com"
+        )
+        nombre_real = args.nombre or dest_cfg.get("tu_nombre", "Juan")
 
     # Resolver configuración del correo
     correo_cfg = config.get("configuracion_correo", {})
@@ -178,15 +232,20 @@ def main():
         smtp_cfg["password_o_token"] = args.password
     activar_envio_real = args.enviar_real or smtp_cfg.get("activar_envio_real", False)
 
-    # Actualizar contacto #1 en memoria con los datos reales
-    contactos[0]["email"] = email_real
-    contactos[0]["nombre"] = nombre_real
+    # El modo normal conserva su destinatario configurado. El modo restringido
+    # nunca lo sustituye: envía solo a los dos contactos ya validados arriba.
+    if not args.solo_contactos_prueba:
+        contactos[0]["email"] = email_real
+        contactos[0]["nombre"] = nombre_real
 
     print("=" * 76)
     print("      🚀 SIMULADOR DE ENVÍO DE CORREOS PERSONALIZADOS - ELECTO")
     print("=" * 76)
-    print(f"📊 Total en base de datos: 100 registros (99 ficticios + 1 prueba real)")
-    print(f"👤 Destinatario real:     Lic. {nombre_real} <{email_real}>")
+    print(f"📊 Total de registros: {len(contactos)}")
+    if args.solo_contactos_prueba:
+        print("👤 Destinatarios:        2 contactos de prueba de contactos.json")
+    else:
+        print(f"👤 Destinatario real:     Lic. {nombre_real} <{email_real}>")
     print(f"📬 Asunto:                '{asunto}'")
     print(
         f"⚡ Modo de envío:          {'🔴 ENVÍO REAL ACTIVO (SMTP)' if activar_envio_real else '🟡 MODO SIMULACIÓN (Seguro / Dry-Run)'}"
@@ -198,7 +257,7 @@ def main():
     fallidos = 0
     html_correo_real = ""
 
-    # Procesar los 100 contactos
+    # Procesar los contactos seleccionados para este modo.
     for idx, c in enumerate(contactos, start=1):
         c_id = c["id"]
         c_nombre = c["nombre"]
@@ -228,19 +287,23 @@ def main():
         if es_real:
             html_correo_real = html_personalizado
             print("⭐" * 38)
-            print(f"🎯 [REGISTRO #1/100: DESTINATARIO REAL PARA TU TELÉFONO]")
-            print(f"   • Nombre:    Lic. {c_nombre} {c_apellidos}")
-            print(f"   • Correo:    {c_email}")
-            print(f"   • Cargo:     {c_cargo} (Seccional {c_seccional})")
-            print(f"   • Saludo:    'Lic. {c_nombre},'")
+            if args.solo_contactos_prueba:
+                print(f"🎯 [DESTINATARIO DE PRUEBA {idx}/2]")
+            else:
+                print(f"🎯 [REGISTRO #1/100: DESTINATARIO REAL PARA TU TELÉFONO]")
+                print(f"   • Nombre:    Lic. {c_nombre} {c_apellidos}")
+                print(f"   • Correo:    {c_email}")
+                print(f"   • Cargo:     {c_cargo} (Seccional {c_seccional})")
+                print(f"   • Saludo:    'Lic. {c_nombre},'")
 
             # Guardar el HTML del correo real generado
-            try:
-                with open(OUTPUT_REAL_PATH, "w", encoding="utf-8") as f:
-                    f.write(html_personalizado)
-                print(f"   • Archivo HTML generado: ultimo_correo_real_generado.html")
-            except Exception:
-                pass
+            if not args.solo_contactos_prueba:
+                try:
+                    with open(OUTPUT_REAL_PATH, "w", encoding="utf-8") as f:
+                        f.write(html_personalizado)
+                    print(f"   • Archivo HTML generado: ultimo_correo_real_generado.html")
+                except Exception:
+                    pass
 
             if activar_envio_real:
                 try:
@@ -248,12 +311,20 @@ def main():
                         smtp_cfg, c_email, c_nombre, asunto, html_personalizado
                     )
                     reales_enviados += 1
-                    print(
-                        f"   ✅ ¡ENTREGADO CON ÉXITO! El correo ya va en camino a tu teléfono ({c_email})."
-                    )
+                    if args.solo_contactos_prueba:
+                        print("   ✅ Prueba enviada a este contacto.")
+                    else:
+                        print(
+                            f"   ✅ ¡ENTREGADO CON ÉXITO! El correo ya va en camino a tu teléfono ({c_email})."
+                        )
                 except Exception as e:
                     fallidos += 1
-                    print(f"   ❌ Falló el envío real: {e}")
+                    if args.solo_contactos_prueba:
+                        print(
+                            f"   ❌ Falló este envío de prueba ({type(e).__name__})."
+                        )
+                    else:
+                        print(f"   ❌ Falló el envío real: {e}")
             else:
                 print(
                     f"   ℹ️  Simulación lista: El correo está 100% personalizado para ti."
@@ -282,16 +353,25 @@ def main():
     print("                     🏁 RESUMEN DE LA SIMULACIÓN")
     print("=" * 76)
     print(f" • Total de usuarios procesados en la Base de Datos: {len(contactos)}")
-    print(
-        f" • Correos ficticios simulados:                      {simulados} (de 99 falsos)"
-    )
-    print(
-        f" • Correo de prueba real:                            1 (Destino: {email_real})"
-    )
-    if activar_envio_real:
+    if args.solo_contactos_prueba:
+        print(f" • Envíos de prueba exitosos:                        {reales_enviados}/2")
+        print(f" • Envíos de prueba fallidos:                        {fallidos}/2")
+    else:
         print(
-            f" • Resultado del envío real a tu teléfono:          {'✅ ENVIADO' if reales_enviados > 0 else '❌ FALLÓ'}"
+            f" • Correos ficticios simulados:                      {simulados} (de 99 falsos)"
         )
+        print(
+            f" • Correo de prueba real:                            1 (Destino: {email_real})"
+        )
+    if activar_envio_real:
+        if args.solo_contactos_prueba:
+            print(
+                f" • Resultado de las pruebas:                       {reales_enviados}/2 enviadas"
+            )
+        else:
+            print(
+                f" • Resultado del envío real a tu teléfono:          {'✅ ENVIADO' if reales_enviados > 0 else '❌ FALLÓ'}"
+            )
     else:
         print(
             f" • Estatus de entrega física:                       Modo Simulación (HTML listo)"

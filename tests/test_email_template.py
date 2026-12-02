@@ -1,6 +1,9 @@
 """Verifica la plantilla y el mensaje MIME sin contactar ningún servidor SMTP."""
 import re
+import io
+import sys
 import unittest
+from contextlib import redirect_stdout
 from email import message_from_string
 from pathlib import Path
 from unittest.mock import patch
@@ -9,6 +12,88 @@ import enviar_campana
 
 
 class PlantillaCorreoTests(unittest.TestCase):
+    def test_selecciona_exactamente_los_dos_contactos_de_prueba(self):
+        contactos = [
+            {"email": "uno@example.test", "es_prueba_real": 1},
+            {"email": "simulado@example.test", "es_prueba_real": 0},
+            {"email": "dos@example.test", "es_prueba_real": 1},
+        ]
+
+        seleccionados = enviar_campana.seleccionar_contactos_prueba(contactos)
+
+        self.assertEqual(
+            [contacto["email"] for contacto in seleccionados],
+            ["uno@example.test", "dos@example.test"],
+        )
+        self.assertEqual(len(seleccionados), 2)
+
+    def test_rechaza_una_cantidad_de_destinatarios_distinta_de_dos(self):
+        for contactos in (
+            [{"email": "uno@example.test", "es_prueba_real": 1}],
+            [
+                {"email": "uno@example.test", "es_prueba_real": 1},
+                {"email": "dos@example.test", "es_prueba_real": 1},
+                {"email": "tres@example.test", "es_prueba_real": 1},
+            ],
+        ):
+            with self.subTest(total=len(contactos)):
+                with self.assertRaises(ValueError):
+                    enviar_campana.seleccionar_contactos_prueba(contactos)
+
+    @patch("enviar_campana.enviar_correo_smtp")
+    @patch("enviar_campana.cargar_plantilla_html", return_value="<p>{{NOMBRE}}</p>")
+    @patch("enviar_campana.cargar_contactos")
+    @patch("enviar_campana.cargar_configuracion")
+    def test_modo_restringido_envia_solo_a_los_dos_contactos_marcados(
+        self, cargar_configuracion, cargar_contactos, _plantilla, enviar
+    ):
+        cargar_configuracion.return_value = {
+            "destinatario_prueba_real": {"tu_correo": "no-usar@example.test"},
+            "servicio_smtp_emisor": {"activar_envio_real": False},
+        }
+        cargar_contactos.return_value = [
+            {
+                "id": 1,
+                "email": "uno@example.test",
+                "nombre": "Uno",
+                "apellidos": "Prueba",
+                "seccional": "1",
+                "cargo": "Test",
+                "es_prueba_real": 1,
+            },
+            {
+                "id": 2,
+                "email": "simulado@example.test",
+                "nombre": "No enviar",
+                "apellidos": "Simulado",
+                "seccional": "2",
+                "cargo": "Test",
+                "es_prueba_real": 0,
+            },
+            {
+                "id": 3,
+                "email": "dos@example.test",
+                "nombre": "Dos",
+                "apellidos": "Prueba",
+                "seccional": "3",
+                "cargo": "Test",
+                "es_prueba_real": 1,
+            },
+        ]
+        salida = io.StringIO()
+        with patch.object(
+            sys, "argv", ["enviar_campana.py", "--enviar-real", "--solo-contactos-prueba"]
+        ), redirect_stdout(salida):
+            enviar_campana.main()
+
+        self.assertEqual(
+            [llamada.args[1] for llamada in enviar.call_args_list],
+            ["uno@example.test", "dos@example.test"],
+        )
+        self.assertEqual(enviar.call_count, 2)
+        self.assertNotIn("no-usar@example.test", salida.getvalue())
+        self.assertNotIn("simulado@example.test", salida.getvalue())
+
     def test_variables_y_recursos(self):
         html = enviar_campana.cargar_plantilla_html()
         variables = {
