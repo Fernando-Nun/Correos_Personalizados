@@ -14,3 +14,17 @@ mtime_ms = 1796230044494
 storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:a5a3a44a-fa1c-43f7-a7ef-be0737d8d9e9/2fa7c7f5-8f9c-4db5-8316-e6a169eaa9e3/9b38c238-6747-466f-acde-ea77e466efd9"
 storage_version_token = "1796230058319349"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "ubjH1z4BKkTNIrruG6nvh"
+uri = "file://generated-artifacts/electo-email-visual.zip"
+type = "unspecified"
+title = "Plantilla visual del correo ELECTO"
+description = "ZIP con email_template.html y la carpeta email_assets. No incluye contactos ni credenciales."
+logical_id = "ec064c2d-e72f-407d-a51e-7c65812f8131"
+content_hash = "sha256:f0a7b1c3db33322f753686833639b095d7255d33cb920161d458395c22630b86"
+size = 84460
+mtime_ms = 1796248833990
+storage_uri = "gcs://replit-rams-assets-spock/rams/assets/repl:a5a3a44a-fa1c-43f7-a7ef-be0737d8d9e9/ec064c2d-e72f-407d-a51e-7c65812f8131/4f23999c-c5ef-45da-9a2c-dee69696f450"
+storage_version_token = "1796248846489817"
+content_type = "application/octet-stream"
