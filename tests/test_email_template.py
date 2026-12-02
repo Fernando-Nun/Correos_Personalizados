@@ -12,7 +12,7 @@ class PlantillaCorreoTests(unittest.TestCase):
     def test_variables_y_recursos(self):
         html = enviar_campana.cargar_plantilla_html()
         variables = {
-            "NOMBRE", "ONEPAGER_URL", "UNSUBSCRIBE_URL", "RECIPIENT_ID",
+            "NOMBRE", "UNSUBSCRIBE_URL", "RECIPIENT_ID",
         }
         self.assertEqual(set(re.findall(r"\{\{(\w+)\}\}", html)), variables)
         for ruta in re.findall(r'src="(email_assets/[^"]+)"', html):
@@ -30,6 +30,17 @@ class PlantillaCorreoTests(unittest.TestCase):
         self.assertIn('src="email_assets/boton-plataforma.png"', html)
         self.assertIn('src="email_assets/boton-whatsapp.png"', html)
         self.assertIn('src="email_assets/boton-email.png"', html)
+        self.assertIn('src="email_assets/puntos-esquina-superior.png"', html)
+        self.assertIn('src="email_assets/puntos-lateral-superior.png"', html)
+        self.assertIn('src="email_assets/puntos-lateral-inferior.png"', html)
+        self.assertIn('src="email_assets/puntos-esquina-inferior.png"', html)
+        self.assertIn('src="email_assets/icono-beneficio-facilita.png"', html)
+        self.assertIn('src="email_assets/icono-beneficio-eficientiza.png"', html)
+        self.assertIn('src="email_assets/icono-beneficio-ahorra.png"', html)
+        self.assertIn('src="email_assets/icono-beneficio-convence.png"', html)
+        self.assertIn("Cómo funciona", html)
+        self.assertIn("Todo lo que tu campaña necesita", html)
+        self.assertIn("Electo te acompaña de principio a fin", html)
 
     @patch("enviar_campana.smtplib.SMTP")
     def test_envio_incluye_imagenes_embebidas(self, smtp):
@@ -47,7 +58,7 @@ class PlantillaCorreoTests(unittest.TestCase):
         contenido = next(p for p in partes if p.get_content_type() == "text/html")
         renderizado = contenido.get_payload(decode=True).decode("utf-8")
         imagenes = [p for p in partes if p.get_content_maintype() == "image"]
-        self.assertEqual(len(imagenes), 8)
+        self.assertEqual(len(imagenes), 16)
         for imagen in imagenes:
             cid = imagen["Content-ID"].strip("<>")
             self.assertIn("cid:" + cid, renderizado)
