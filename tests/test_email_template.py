@@ -12,8 +12,7 @@ class PlantillaCorreoTests(unittest.TestCase):
     def test_variables_y_recursos(self):
         html = enviar_campana.cargar_plantilla_html()
         variables = {
-            "NOMBRE", "CTA_URL", "WHATSAPP_URL", "ONEPAGER_URL",
-            "UNSUBSCRIBE_URL", "RECIPIENT_ID",
+            "NOMBRE", "ONEPAGER_URL", "UNSUBSCRIBE_URL", "RECIPIENT_ID",
         }
         self.assertEqual(set(re.findall(r"\{\{(\w+)\}\}", html)), variables)
         for ruta in re.findall(r'src="(email_assets/[^"]+)"', html):
@@ -23,6 +22,9 @@ class PlantillaCorreoTests(unittest.TestCase):
         self.assertIn('width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1d1d20"', html)
         self.assertIn('<meta name="color-scheme" content="light only">', html)
         self.assertIn('<meta name="supported-color-schemes" content="light only">', html)
+        self.assertEqual(html.count('href="https://amigos.red/#contacto"'), 2)
+        self.assertIn('href="https://wa.me/5215578697080"', html)
+        self.assertIn('href="mailto:contacto@netcity.solutions"', html)
 
     @patch("enviar_campana.smtplib.SMTP")
     def test_envio_incluye_imagenes_embebidas(self, smtp):
