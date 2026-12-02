@@ -23,6 +23,7 @@ CONFIG_PATH = os.path.join(BASE_DIR, "config.json")
 TEMPLATE_PATH = os.path.join(BASE_DIR, "email_template.html")
 OUTPUT_REAL_PATH = os.path.join(BASE_DIR, "ultimo_correo_real_generado.html")
 
+
 def cargar_configuracion():
     if os.path.exists(CONFIG_PATH):
         try:
@@ -32,24 +33,31 @@ def cargar_configuracion():
             print(f"⚠️ Error al leer {CONFIG_PATH}: {e}")
     return {}
 
+
 def cargar_plantilla_html():
     if not os.path.exists(TEMPLATE_PATH):
         raise FileNotFoundError(f"No se encontró la plantilla en: {TEMPLATE_PATH}")
     with open(TEMPLATE_PATH, "r", encoding="utf-8") as f:
         return f.read()
 
+
 def cargar_contactos():
     """
     Carga los 100 contactos desde 'contactos.json' e inicializa una base SQLite en memoria para consultas SQL.
     """
     if not os.path.exists(JSON_PATH):
-        raise FileNotFoundError(f"No se encontró el archivo de base de datos en: {JSON_PATH}")
-    
+        raise FileNotFoundError(
+            f"No se encontró el archivo de base de datos en: {JSON_PATH}"
+        )
+
     with open(JSON_PATH, "r", encoding="utf-8") as f:
         contactos = json.load(f)
     return contactos
 
-def enviar_correo_smtp(smtp_cfg, destinatario_email, destinatario_nombre, asunto, html_content):
+
+def enviar_correo_smtp(
+    smtp_cfg, destinatario_email, destinatario_nombre, asunto, html_content
+):
     servidor = smtp_cfg.get("servidor_smtp", "smtp.gmail.com")
     puerto = smtp_cfg.get("puerto", 587)
     emisor_email = smtp_cfg.get("correo_emisor", "")
@@ -85,8 +93,11 @@ def enviar_correo_smtp(smtp_cfg, destinatario_email, destinatario_nombre, asunto
     contenido_html = MIMEMultipart("related")
     imagenes = []
     for nombre in (
-        "electo-logo.png", "campana.jpg", "estructura.png",
-        "operacion.png", "control.png",
+        "electo-logo.png",
+        "campana.jpg",
+        "estructura.png",
+        "operacion.png",
+        "control.png",
     ):
         ruta_relativa = f"email_assets/{nombre}"
         if ruta_relativa not in html_content:
@@ -110,11 +121,20 @@ def enviar_correo_smtp(smtp_cfg, destinatario_email, destinatario_nombre, asunto
         server.login(emisor_email, password)
         server.sendmail(emisor_email, [destinatario_email], msg.as_string())
 
+
 def main():
-    parser = argparse.ArgumentParser(description="Simulador de Envíos Masivos Personalizados ELECTO")
-    parser.add_argument("--correo", help="Tu correo real para recibir la prueba en tu teléfono")
-    parser.add_argument("--nombre", help="Tu nombre para personalizar el saludo (ej: Juan)")
-    parser.add_argument("--enviar-real", action="store_true", help="Activar envío real vía SMTP")
+    parser = argparse.ArgumentParser(
+        description="Simulador de Envíos Masivos Personalizados ELECTO"
+    )
+    parser.add_argument(
+        "--correo", help="Tu correo real para recibir la prueba en tu teléfono"
+    )
+    parser.add_argument(
+        "--nombre", help="Tu nombre para personalizar el saludo (ej: Juan)"
+    )
+    parser.add_argument(
+        "--enviar-real", action="store_true", help="Activar envío real vía SMTP"
+    )
     parser.add_argument("--emisor", help="Tu correo emisor SMTP")
     parser.add_argument("--password", help="Tu contraseña o token de aplicación SMTP")
     args = parser.parse_args()
@@ -125,12 +145,16 @@ def main():
 
     # Resolver destinatario real
     dest_cfg = config.get("destinatario_prueba_real", {})
-    email_real = args.correo or dest_cfg.get("tu_correo", "pon_tu_correo_aqui@gmail.com")
+    email_real = args.correo or dest_cfg.get(
+        "tu_correo", "pon_tu_correo_aqui@gmail.com"
+    )
     nombre_real = args.nombre or dest_cfg.get("tu_nombre", "Juan")
 
     # Resolver configuración del correo
     correo_cfg = config.get("configuracion_correo", {})
-    asunto = correo_cfg.get("asunto", "Lic., lo que le faltó en su campaña pasada ahora existe")
+    asunto = correo_cfg.get(
+        "asunto", "Lic., lo que le faltó en su campaña pasada ahora existe"
+    )
     cta_url = correo_cfg.get("cta_url", "https://electo.mx/validar")
     wa_url = correo_cfg.get("whatsapp_url", "https://wa.me/5215500000000")
     onepager_url = correo_cfg.get("onepager_url", "https://electo.mx/one-pager.pdf")
@@ -153,7 +177,9 @@ def main():
     print(f"📊 Total en base de datos: 100 registros (99 ficticios + 1 prueba real)")
     print(f"👤 Destinatario real:     Lic. {nombre_real} <{email_real}>")
     print(f"📬 Asunto:                '{asunto}'")
-    print(f"⚡ Modo de envío:          {'🔴 ENVÍO REAL ACTIVO (SMTP)' if activar_envio_real else '🟡 MODO SIMULACIÓN (Seguro / Dry-Run)'}")
+    print(
+        f"⚡ Modo de envío:          {'🔴 ENVÍO REAL ACTIVO (SMTP)' if activar_envio_real else '🟡 MODO SIMULACIÓN (Seguro / Dry-Run)'}"
+    )
     print("=" * 76 + "\n")
 
     simulados = 0
@@ -169,16 +195,24 @@ def main():
         c_email = c["email"]
         c_seccional = c["seccional"]
         c_cargo = c["cargo"]
-        es_real = (c.get("es_prueba_real", 0) == 1)
+        es_real = c.get("es_prueba_real", 0) == 1
 
         # Personalización dinámica
         html_personalizado = plantilla_base
         html_personalizado = html_personalizado.replace("{{NOMBRE}}", c_nombre)
-        html_personalizado = html_personalizado.replace("{{CTA_URL}}", f"{cta_url}?id={c_id}")
+        html_personalizado = html_personalizado.replace(
+            "{{CTA_URL}}", f"{cta_url}?id={c_id}"
+        )
         html_personalizado = html_personalizado.replace("{{WHATSAPP_URL}}", wa_url)
-        html_personalizado = html_personalizado.replace("{{ONEPAGER_URL}}", onepager_url)
-        html_personalizado = html_personalizado.replace("{{UNSUBSCRIBE_URL}}", f"https://electo.mx/baja?id={c_id}")
-        html_personalizado = html_personalizado.replace("{{RECIPIENT_ID}}", f"ELC-SEC{c_seccional}-{c_id:04d}")
+        html_personalizado = html_personalizado.replace(
+            "{{ONEPAGER_URL}}", onepager_url
+        )
+        html_personalizado = html_personalizado.replace(
+            "{{UNSUBSCRIBE_URL}}", f"https://electo.mx/baja?id={c_id}"
+        )
+        html_personalizado = html_personalizado.replace(
+            "{{RECIPIENT_ID}}", f"ELC-SEC{c_seccional}-{c_id:04d}"
+        )
 
         if es_real:
             html_correo_real = html_personalizado
@@ -199,37 +233,60 @@ def main():
 
             if activar_envio_real:
                 try:
-                    enviar_correo_smtp(smtp_cfg, c_email, c_nombre, asunto, html_personalizado)
+                    enviar_correo_smtp(
+                        smtp_cfg, c_email, c_nombre, asunto, html_personalizado
+                    )
                     reales_enviados += 1
-                    print(f"   ✅ ¡ENTREGADO CON ÉXITO! El correo ya va en camino a tu teléfono ({c_email}).")
+                    print(
+                        f"   ✅ ¡ENTREGADO CON ÉXITO! El correo ya va en camino a tu teléfono ({c_email})."
+                    )
                 except Exception as e:
                     fallidos += 1
                     print(f"   ❌ Falló el envío real: {e}")
             else:
-                print(f"   ℹ️  Simulación lista: El correo está 100% personalizado para ti.")
-                print(f"       Para que se envíe físicamente a tu teléfono, activa el SMTP en config.json")
-                print(f"       o ejecuta el comando con --enviar-real --emisor <tu_email> --password <token>.")
+                print(
+                    f"   ℹ️  Simulación lista: El correo está 100% personalizado para ti."
+                )
+                print(
+                    f"       Para que se envíe físicamente a tu teléfono, activa el SMTP en config.json"
+                )
+                print(
+                    f"       o ejecuta el comando con --enviar-real --emisor <tu_email> --password <token>."
+                )
             print("⭐" * 38 + "\n")
 
         else:
             simulados += 1
             # Mostrar progreso visual
             if idx <= 10 or idx % 10 == 0 or idx == 100:
-                print(f"  [Simulado {idx:03d}/100] Enviando a: Lic. {c_nombre:<12} <{c_email:<36}> | Secc. {c_seccional} | OK")
+                print(
+                    f"  [Simulado {idx:03d}/100] Enviando a: Lic. {c_nombre:<12} <{c_email:<36}> | Secc. {c_seccional} | OK"
+                )
             elif idx == 11:
-                print("  ... [procesando ráfaga de la base de datos de 100 usuarios] ...")
+                print(
+                    "  ... [procesando ráfaga de la base de datos de 100 usuarios] ..."
+                )
 
     print("\n" + "=" * 76)
     print("                     🏁 RESUMEN DE LA SIMULACIÓN")
     print("=" * 76)
     print(f" • Total de usuarios procesados en la Base de Datos: {len(contactos)}")
-    print(f" • Correos ficticios simulados:                      {simulados} (de 99 falsos)")
-    print(f" • Correo de prueba real:                            1 (Destino: {email_real})")
+    print(
+        f" • Correos ficticios simulados:                      {simulados} (de 99 falsos)"
+    )
+    print(
+        f" • Correo de prueba real:                            1 (Destino: {email_real})"
+    )
     if activar_envio_real:
-        print(f" • Resultado del envío real a tu teléfono:          {'✅ ENVIADO' if reales_enviados > 0 else '❌ FALLÓ'}")
+        print(
+            f" • Resultado del envío real a tu teléfono:          {'✅ ENVIADO' if reales_enviados > 0 else '❌ FALLÓ'}"
+        )
     else:
-        print(f" • Estatus de entrega física:                       Modo Simulación (HTML listo)")
+        print(
+            f" • Estatus de entrega física:                       Modo Simulación (HTML listo)"
+        )
     print("=" * 76)
+
 
 if __name__ == "__main__":
     main()
