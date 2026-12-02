@@ -24,9 +24,12 @@ class PlantillaCorreoTests(unittest.TestCase):
         self.assertIn('class="outer-pad" bgcolor="#1d1d20" style="padding:0;background-color:#1d1d20 !important;"', html)
         self.assertIn('<meta name="color-scheme" content="light only">', html)
         self.assertIn('<meta name="supported-color-schemes" content="light only">', html)
-        self.assertEqual(html.count('href="https://amigos.red/#contacto"'), 2)
+        self.assertEqual(html.count('href="https://amigos.red/#contacto"'), 1)
         self.assertIn('href="https://wa.me/5215578697080"', html)
         self.assertIn('href="mailto:contacto@netcity.solutions"', html)
+        self.assertIn('src="email_assets/boton-plataforma.png"', html)
+        self.assertIn('src="email_assets/boton-whatsapp.png"', html)
+        self.assertIn('src="email_assets/boton-email.png"', html)
 
     @patch("enviar_campana.smtplib.SMTP")
     def test_envio_incluye_imagenes_embebidas(self, smtp):
@@ -44,7 +47,7 @@ class PlantillaCorreoTests(unittest.TestCase):
         contenido = next(p for p in partes if p.get_content_type() == "text/html")
         renderizado = contenido.get_payload(decode=True).decode("utf-8")
         imagenes = [p for p in partes if p.get_content_maintype() == "image"]
-        self.assertEqual(len(imagenes), 5)
+        self.assertEqual(len(imagenes), 8)
         for imagen in imagenes:
             cid = imagen["Content-ID"].strip("<>")
             self.assertIn("cid:" + cid, renderizado)

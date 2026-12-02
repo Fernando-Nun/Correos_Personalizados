@@ -98,6 +98,9 @@ def enviar_correo_smtp(
         "estructura.png",
         "operacion.png",
         "control.png",
+        "boton-plataforma.png",
+        "boton-whatsapp.png",
+        "boton-email.png",
     ):
         ruta_relativa = f"email_assets/{nombre}"
         if ruta_relativa not in html_content:
