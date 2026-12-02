@@ -19,6 +19,8 @@ class PlantillaCorreoTests(unittest.TestCase):
         for ruta in re.findall(r'src="(email_assets/[^"]+)"', html):
             self.assertTrue((Path(enviar_campana.BASE_DIR) / ruta).is_file())
         self.assertNotIn("<script", html.lower())
+        self.assertIn('<body bgcolor="#1d1d20"', html)
+        self.assertIn('width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#1d1d20"', html)
 
     @patch("enviar_campana.smtplib.SMTP")
     def test_envio_incluye_imagenes_embebidas(self, smtp):
