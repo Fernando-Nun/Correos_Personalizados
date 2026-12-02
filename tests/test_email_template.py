@@ -12,14 +12,14 @@ import enviar_campana
 
 
 class PlantillaCorreoTests(unittest.TestCase):
-    def test_selecciona_exactamente_los_dos_contactos_de_prueba(self):
+    def test_selecciona_exactamente_los_contactos_autorizados(self):
         contactos = [
             {"email": "uno@example.test", "es_prueba_real": 1},
             {"email": "simulado@example.test", "es_prueba_real": 0},
             {"email": "dos@example.test", "es_prueba_real": 1},
         ]
 
-        seleccionados = enviar_campana.seleccionar_contactos_prueba(contactos)
+        seleccionados = enviar_campana.seleccionar_contactos_prueba(contactos, 2)
 
         self.assertEqual(
             [contacto["email"] for contacto in seleccionados],
@@ -38,13 +38,13 @@ class PlantillaCorreoTests(unittest.TestCase):
         ):
             with self.subTest(total=len(contactos)):
                 with self.assertRaises(ValueError):
-                    enviar_campana.seleccionar_contactos_prueba(contactos)
+                    enviar_campana.seleccionar_contactos_prueba(contactos, 2)
 
     @patch("enviar_campana.enviar_correo_smtp")
     @patch("enviar_campana.cargar_plantilla_html", return_value="<p>{{NOMBRE}}</p>")
     @patch("enviar_campana.cargar_contactos")
     @patch("enviar_campana.cargar_configuracion")
-    def test_modo_restringido_envia_solo_a_los_dos_contactos_marcados(
+    def test_modo_restringido_envia_solo_a_la_cantidad_autorizada(
         self, cargar_configuracion, cargar_contactos, _plantilla, enviar
     ):
         cargar_configuracion.return_value = {
@@ -79,18 +79,35 @@ class PlantillaCorreoTests(unittest.TestCase):
                 "cargo": "Test",
                 "es_prueba_real": 1,
             },
+            {
+                "id": 4,
+                "email": "tres@example.test",
+                "nombre": "Tres",
+                "apellidos": "Prueba",
+                "seccional": "4",
+                "cargo": "Test",
+                "es_prueba_real": 1,
+            },
         ]
         salida = io.StringIO()
         with patch.object(
-            sys, "argv", ["enviar_campana.py", "--enviar-real", "--solo-contactos-prueba"]
+            sys,
+            "argv",
+            [
+                "enviar_campana.py",
+                "--enviar-real",
+                "--solo-contactos-prueba",
+                "--cantidad-contactos-prueba",
+                "3",
+            ],
         ), redirect_stdout(salida):
             enviar_campana.main()
 
         self.assertEqual(
             [llamada.args[1] for llamada in enviar.call_args_list],
-            ["uno@example.test", "dos@example.test"],
+            ["uno@example.test", "dos@example.test", "tres@example.test"],
         )
-        self.assertEqual(enviar.call_count, 2)
+        self.assertEqual(enviar.call_count, 3)
         self.assertNotIn("no-usar@example.test", salida.getvalue())
         self.assertNotIn("simulado@example.test", salida.getvalue())
 

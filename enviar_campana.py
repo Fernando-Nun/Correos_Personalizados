@@ -133,25 +133,27 @@ def enviar_correo_smtp(
         server.sendmail(emisor_email, [destinatario_email], msg.as_string())
 
 
-def seleccionar_contactos_prueba(contactos):
-    """Valida y devuelve exactamente los dos destinatarios marcados para prueba."""
+def seleccionar_contactos_prueba(contactos, cantidad_esperada):
+    """Valida y devuelve exactamente los destinatarios autorizados para prueba."""
     if not isinstance(contactos, list):
         raise ValueError("contactos.json debe contener una lista de contactos.")
+    if not isinstance(cantidad_esperada, int) or cantidad_esperada < 1:
+        raise ValueError("La cantidad esperada de contactos debe ser mayor que cero.")
     seleccionados = [
         dict(contacto)
         for contacto in contactos
         if isinstance(contacto, dict) and contacto.get("es_prueba_real") == 1
     ]
-    if len(seleccionados) != 2:
+    if len(seleccionados) != cantidad_esperada:
         raise ValueError(
-            "El modo de prueba requiere exactamente dos contactos marcados en contactos.json."
+            f"El modo de prueba requiere exactamente {cantidad_esperada} contactos marcados en contactos.json."
         )
 
     direcciones = []
     for contacto in seleccionados:
         correo = contacto.get("email")
         if not isinstance(correo, str):
-            raise ValueError("Los dos contactos de prueba deben tener correos válidos.")
+            raise ValueError("Todos los contactos de prueba deben tener correos válidos.")
         correo = correo.strip()
         if (
             not correo
@@ -159,12 +161,12 @@ def seleccionar_contactos_prueba(contactos):
             or any(ch.isspace() for ch in correo)
             or "." not in correo.rsplit("@", 1)[1]
         ):
-            raise ValueError("Los dos contactos de prueba deben tener correos válidos.")
+            raise ValueError("Todos los contactos de prueba deben tener correos válidos.")
         contacto["email"] = correo
         direcciones.append(correo.casefold())
 
-    if len(set(direcciones)) != 2:
-        raise ValueError("Los dos contactos de prueba deben tener correos distintos.")
+    if len(set(direcciones)) != cantidad_esperada:
+        raise ValueError("Cada contacto de prueba debe tener un correo distinto.")
     return seleccionados
 
 
@@ -184,7 +186,12 @@ def main():
     parser.add_argument(
         "--solo-contactos-prueba",
         action="store_true",
-        help="Enviar únicamente a los dos contactos marcados en contactos.json",
+        help="Enviar únicamente a los contactos marcados en contactos.json",
+    )
+    parser.add_argument(
+        "--cantidad-contactos-prueba",
+        type=int,
+        help="Cantidad exacta de contactos autorizados para esta prueba",
     )
     parser.add_argument("--emisor", help="Tu correo emisor SMTP")
     parser.add_argument("--password", help="Tu contraseña o token de aplicación SMTP")
@@ -197,17 +204,27 @@ def main():
     if args.solo_contactos_prueba:
         if not args.enviar_real:
             parser.error("--solo-contactos-prueba requiere --enviar-real.")
+        if args.cantidad_contactos_prueba is None:
+            parser.error(
+                "--solo-contactos-prueba requiere --cantidad-contactos-prueba."
+            )
         if args.correo or args.nombre:
             parser.error(
                 "--solo-contactos-prueba no admite --correo ni --nombre; usa los contactos del archivo."
             )
         try:
-            contactos = seleccionar_contactos_prueba(contactos)
+            contactos = seleccionar_contactos_prueba(
+                contactos, args.cantidad_contactos_prueba
+            )
         except ValueError as error:
             parser.error(str(error))
         email_real = None
         nombre_real = None
     else:
+        if args.cantidad_contactos_prueba is not None:
+            parser.error(
+                "--cantidad-contactos-prueba solo se usa con --solo-contactos-prueba."
+            )
         # Resolver destinatario real de la operación normal.
         dest_cfg = config.get("destinatario_prueba_real", {})
         email_real = args.correo or dest_cfg.get(
@@ -233,7 +250,7 @@ def main():
     activar_envio_real = args.enviar_real or smtp_cfg.get("activar_envio_real", False)
 
     # El modo normal conserva su destinatario configurado. El modo restringido
-    # nunca lo sustituye: envía solo a los dos contactos ya validados arriba.
+    # nunca lo sustituye: envía solo a los contactos validados arriba.
     if not args.solo_contactos_prueba:
         contactos[0]["email"] = email_real
         contactos[0]["nombre"] = nombre_real
@@ -243,7 +260,9 @@ def main():
     print("=" * 76)
     print(f"📊 Total de registros: {len(contactos)}")
     if args.solo_contactos_prueba:
-        print("👤 Destinatarios:        2 contactos de prueba de contactos.json")
+        print(
+            f"👤 Destinatarios:        {len(contactos)} contactos de prueba de contactos.json"
+        )
     else:
         print(f"👤 Destinatario real:     Lic. {nombre_real} <{email_real}>")
     print(f"📬 Asunto:                '{asunto}'")
@@ -288,7 +307,7 @@ def main():
             html_correo_real = html_personalizado
             print("⭐" * 38)
             if args.solo_contactos_prueba:
-                print(f"🎯 [DESTINATARIO DE PRUEBA {idx}/2]")
+                print(f"🎯 [DESTINATARIO DE PRUEBA {idx}/{len(contactos)}]")
             else:
                 print(f"🎯 [REGISTRO #1/100: DESTINATARIO REAL PARA TU TELÉFONO]")
                 print(f"   • Nombre:    Lic. {c_nombre} {c_apellidos}")
@@ -354,8 +373,12 @@ def main():
     print("=" * 76)
     print(f" • Total de usuarios procesados en la Base de Datos: {len(contactos)}")
     if args.solo_contactos_prueba:
-        print(f" • Envíos de prueba exitosos:                        {reales_enviados}/2")
-        print(f" • Envíos de prueba fallidos:                        {fallidos}/2")
+            print(
+                f" • Envíos de prueba exitosos:                        {reales_enviados}/{len(contactos)}"
+            )
+            print(
+                f" • Envíos de prueba fallidos:                        {fallidos}/{len(contactos)}"
+            )
     else:
         print(
             f" • Correos ficticios simulados:                      {simulados} (de 99 falsos)"
@@ -366,7 +389,7 @@ def main():
     if activar_envio_real:
         if args.solo_contactos_prueba:
             print(
-                f" • Resultado de las pruebas:                       {reales_enviados}/2 enviadas"
+                f" • Resultado de las pruebas:                       {reales_enviados}/{len(contactos)} enviadas"
             )
         else:
             print(
