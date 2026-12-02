@@ -1,293 +1,273 @@
 <!DOCTYPE html>
 <html lang="es" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
-    <meta name="x-apple-disable-message-reformatting">
-    <title>ELECTO | Validación Territorial</title>
-    <!--[if mso]>
-    <noscript>
-        <xml>
-            <o:OfficeDocumentSettings>
-                <o:PixelsPerInch>96</o:PixelsPerInch>
-            </o:OfficeDocumentSettings>
-        </xml>
-    </noscript>
-    <![endif]-->
-    <style type="text/css">
-        /* Resets de clientes de correo */
-        body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
-        table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
-        img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
-        body { margin: 0; padding: 0; width: 100% !important; min-width: 100%; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b; }
-        
-        /* Enlaces */
-        a { color: #2563eb; text-decoration: underline; }
-        a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
-
-        /* Botón hover */
-        .btn-primary:hover {
-            background-color: #1d4ed8 !important;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35) !important;
-        }
-
-        /* Responsive */
-        @media only screen and (max-width: 620px) {
-            .mobile-container {
-                width: 100% !important;
-                max-width: 100% !important;
-                padding-left: 12px !important;
-                padding-right: 12px !important;
-            }
-            .mobile-padding {
-                padding-left: 20px !important;
-                padding-right: 20px !important;
-                padding-top: 24px !important;
-                padding-bottom: 24px !important;
-            }
-            .mobile-h1 {
-                font-size: 22px !important;
-                line-height: 28px !important;
-            }
-            .mobile-stat {
-                font-size: 32px !important;
-                line-height: 38px !important;
-            }
-            .mobile-stack {
-                display: block !important;
-                width: 100% !important;
-                max-width: 100% !important;
-                box-sizing: border-box !important;
-            }
-            .mobile-space {
-                height: 12px !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+  <meta name="x-apple-disable-message-reformatting">
+  <title>ELECTO | Operación electoral</title>
+  <!--[if mso]>
+  <noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></OfficeDocumentSettings></xml></noscript>
+  <![endif]-->
+  <style type="text/css">
+    body, table, td, a { -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+    table, td { mso-table-lspace:0pt; mso-table-rspace:0pt; }
+    img { -ms-interpolation-mode:bicubic; border:0; outline:none; text-decoration:none; }
+    body { margin:0 !important; padding:0 !important; width:100% !important; background-color:#1d1d20; }
+    a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important; }
+    .dots { background-image:radial-gradient(circle, rgba(117,101,207,.74) 1px, transparent 1.6px); background-size:8px 8px; }
+    .gradient-border { background-color:#25c4bc; background-image:linear-gradient(110deg,#22c9b7 0%,#278ecb 55%,#a056ed 100%); }
+    .pill { background-color:#22bcb9; background-image:linear-gradient(105deg,#21c6b6 0%,#467bd5 56%,#a04fe8 100%); }
+    .benefit-cell table table { background-image:linear-gradient(110deg,#225e6b,#56417b); }
+    .benefit-cell { text-align:center; }
+    @media only screen and (max-width:480px) {
+      .outer-pad { padding:0 !important; }
+      .email-shell { width:100% !important; max-width:100% !important; }
+      .mobile-inset { padding-left:22px !important; padding-right:22px !important; }
+      .hero-title { font-size:15px !important; line-height:19px !important; }
+      .copy { font-size:12px !important; line-height:16px !important; }
+      .pill-link { padding-left:13px !important; padding-right:13px !important; }
+      .small-stack { display:block !important; width:100% !important; }
+    }
+    @media only screen and (max-width:400px) {
+      .mobile-inset { padding-left:17px !important; padding-right:17px !important; }
+      .pillar-cell { padding-left:2px !important; padding-right:2px !important; }
+      .pillar-title { font-size:9px !important; }
+      .pillar-copy { font-size:8px !important; line-height:10px !important; }
+      .benefit-cell { padding-left:3px !important; padding-right:3px !important; }
+      .benefit-title { font-size:10px !important; }
+      .benefit-copy { font-size:8px !important; line-height:10px !important; }
+    }
+  </style>
 </head>
-<body style="margin: 0; padding: 0; background-color: #f1f5f9; -webkit-font-smoothing: antialiased;">
+<body style="margin:0; padding:0; background-color:#1d1d20; color:#f3f1f8;">
+  <div style="display:none;font-size:1px;color:#1d1d20;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">
+    Pruebas, ELECTO organiza la operación electoral de tu campaña en un solo lugar.
+  </div>
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
 
-    <!-- PREHEADER OCULTO (Texto de vista previa en bandeja de entrada) -->
-    <div style="display: none; font-size: 1px; color: #f1f5f9; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all;">
-        Validación sin costo de plataforma de 1 seccional en 7 días. Usted decide con evidencia.
-    </div>
-    <!-- Hack de espacios en blanco para evitar que clientes de correo jalen texto posterior al preheader -->
-    <div style="display: none; max-height: 0px; overflow: hidden; mso-hide: all;">
-        &#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;
-    </div>
-
-    <!-- ENVOLTORIO GENERAL -->
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f1f5f9; table-layout: fixed;">
-        <tr>
-            <td align="center" style="padding-top: 32px; padding-bottom: 40px; padding-left: 10px; padding-right: 10px;">
-
-                <!--[if (gte mso 9)|(IE)]>
-                <table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;background-color:#1d1d20;">
+    <tr>
+      <td align="center" class="outer-pad" style="padding:22px 10px 0;background-color:#1d1d20;">
+        <!--[if mso]><table role="presentation" width="600" align="center" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+        <table role="presentation" class="email-shell" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;background-color:#1d1d20;border-radius:30px 30px 0 0;overflow:hidden;">
+          <!-- Brand header -->
+          <tr>
+            <td style="height:62px;line-height:0;font-size:0;background-color:#1d1d20;">
+              <table role="presentation" width="100%" height="62" cellpadding="0" cellspacing="0" border="0">
                 <tr>
-                <td>
-                <![endif]-->
-
-                <!-- CONTENEDOR PRINCIPAL (600px max) -->
-                <table role="presentation" class="mobile-container" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08); border: 1px solid #e2e8f0;">
-                    
-                    <!-- BARRA SUPERIOR DE COLOR / ACCENT HEADER -->
-                    <tr>
-                        <td style="background: linear-gradient(90deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%); height: 6px; font-size: 0; line-height: 0;">&nbsp;</td>
-                    </tr>
-
-                    <!-- ENCABEZADO / BRANDING ELECTO -->
-                    <tr>
-                        <td style="padding: 28px 40px 20px 40px; border-bottom: 1px solid #f1f5f9;" class="mobile-padding">
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                                <tr>
-                                    <td align="left" valign="middle">
-                                        <!-- Logo texto estilizado de ELECTO -->
-                                        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                                            <tr>
-                                                <td style="background-color: #0f172a; color: #ffffff; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 900; letter-spacing: 2px; padding: 6px 12px; border-radius: 6px; text-transform: uppercase;">
-                                                    ELECTO
-                                                </td>
-                                                <td style="padding-left: 12px; color: #64748b; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; font-family: 'Segoe UI', Helvetica, Arial, sans-serif;">
-                                                    Verificación &amp; Auditoría Territorial
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                    <td align="right" valign="middle" style="color: #94a3b8; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; font-family: 'Segoe UI', Helvetica, Arial, sans-serif;">
-                                        CONFIDENCIAL
-                                    </td>
-                                </tr>
-                            </table>
-                        </td>
-                    </tr>
-
-                    <!-- CUERPO PRINCIPAL DEL CORREO -->
-                    <tr>
-                        <td style="padding: 36px 40px 28px 40px;" class="mobile-padding">
-                            
-                            <!-- SALUDO PERSONALIZADO -->
-                            <!-- El tag Pruebas se reemplaza dinámicamente con el nombre desde la Base de Datos -->
-                            <p style="margin: 0 0 24px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 19px; line-height: 26px; font-weight: 700; color: #0f172a;">
-                                Lic. <span style="color: #1e3a8a;">Pruebas</span>,
-                            </p>
-
-                            <!-- TARJETA DEL DOLOR (HOOK DE ALTO IMPACTO) -->
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #fff1f2; border-left: 4px solid #e11d48; border-radius: 8px; margin-bottom: 28px;">
-                                <tr>
-                                    <td style="padding: 18px 20px;">
-                                        <p style="margin: 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 24px; color: #881337; font-weight: 700;">
-                                            El 40% de la estructura es simulación.
-                                        </p>
-                                        <p style="margin: 6px 0 0 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 22px; color: #9f1239; font-weight: 500;">
-                                            Y lo está pagando usted.
-                                        </p>
-                                    </td>
-                                </tr>
-                            </table>
-
-                            <!-- SOLUCIÓN: ELECTO -->
-                            <p style="margin: 0 0 16px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 25px; color: #334155;">
-                                En campañas y operaciones en territorio, los reportes en papel y hojas de cálculo se prestan a inflar números que no existen al momento de la movilización.
-                            </p>
-
-                            <!-- COMPARATIVA VISUAL (SOLUCIÓN) -->
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 28px;">
-                                <tr>
-                                    <td style="padding: 20px;">
-                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-                                            <tr>
-                                                <td valign="top" style="width: 24px; padding-right: 12px;">
-                                                    <span style="display: inline-block; width: 22px; height: 22px; background-color: #2563eb; color: #ffffff; border-radius: 50%; text-align: center; font-size: 13px; line-height: 22px; font-weight: bold;">&#10003;</span>
-                                                </td>
-                                                <td valign="top" style="font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; line-height: 23px; color: #0f172a;">
-                                                    <strong>ELECTO verifica con foto y GPS</strong> en tiempo real, no con listas en Excel ni firmas en papel.
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                </tr>
-                            </table>
-
-                            <!-- OFERTA DESTACADA (PILOTO 7 DÍAS) -->
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); border-radius: 10px; margin-bottom: 30px; border: 1px solid #334155;">
-                                <tr>
-                                    <td style="padding: 24px 26px;">
-                                        <p style="margin: 0 0 8px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #38bdf8;">
-                                            PROPUESTA DE VALOR DIRECTA
-                                        </p>
-                                        <h2 class="mobile-h1" style="margin: 0 0 10px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 19px; line-height: 25px; color: #ffffff; font-weight: 700;">
-                                            Prueba piloto de 7 días en 1 seccional
-                                        </h2>
-                                        <p style="margin: 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 14px; line-height: 22px; color: #cbd5e1;">
-                                            <strong style="color: #ffffff;">Sin costo de plataforma</strong> y con acuerdo firmado antes de arrancar para su total certeza jurídica y operativa.
-                                        </p>
-                                    </td>
-                                </tr>
-                            </table>
-
-                            <!-- LLAMADO A LA ACCIÓN (CTA PRINCIPAL) - BOTÓN BULLETPROOF -->
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 32px;">
-                                <tr>
-                                    <td align="center">
-                                        <!--[if mso]>
-                                        <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://electo.mx/validar?ref=simulacion100?id=1" style="height:52px;v-text-anchor:middle;width:380px;" arcsize="12%" stroke="f" fillcolor="#2563eb">
-                                        <w:anchorlock/>
-                                        <center style="color:#ffffff;font-family:'Segoe UI', Arial, sans-serif;font-size:15px;font-weight:bold;">
-                                            Quiero mi validación sin costo de plataforma &rarr;
-                                        </center>
-                                        </v:roundrect>
-                                        <![endif]-->
-                                        <!--[if !mso]><!-->
-                                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto;">
-                                            <tr>
-                                                <td align="center" style="background-color: #2563eb; border-radius: 8px;">
-                                                    <a href="https://amigos.red/#contacto" class="btn-primary" target="_blank" style="display: inline-block; padding: 16px 28px; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 8px; border: 1px solid #2563eb; text-align: center; line-height: 1.2;">
-                                                        Quiero mi validación sin costo de plataforma &rarr;
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                        <!--<![endif]-->
-                                    </td>
-                                </tr>
-                            </table>
-
-                            <!-- CIERRE CONTUNDENTE -->
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom: 28px;">
-                                <tr>
-                                    <td style="border-top: 1px dashed #cbd5e1; padding-top: 22px;">
-                                        <p style="margin: 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 16px; line-height: 24px; color: #0f172a; font-weight: 600; text-align: center; font-style: italic;">
-                                            &ldquo;Nosotros verificamos, usted decide con evidencia.&rdquo;
-                                        </p>
-                                    </td>
-                                </tr>
-                            </table>
-
-                            <!-- FIRMA Y ENLACES DE CONTACTO -->
-                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #f8fafc; border-radius: 8px; border: 1px solid #e2e8f0;">
-                                <tr>
-                                    <td style="padding: 20px 22px;">
-                                        <p style="margin: 0 0 4px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 800; color: #0f172a;">
-                                            Equipo ELECTO
-                                        </p>
-                                        <p style="margin: 0 0 14px 0; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; color: #64748b;">
-                                            Tecnología y Auditoría Territorial
-                                        </p>
-                                        
-                                        <!-- CANALES DE CONTACTO: WHATSAPP + CORREO -->
-                                        <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-                                            <tr>
-                                                <!-- BOTÓN WHATSAPP -->
-                                                <td valign="middle" style="padding-right: 14px;">
-                                                    <a href="https://wa.me/5215578697080" target="_blank" style="display: inline-block; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; color: #15803d; text-decoration: none; background-color: #dcfce7; padding: 7px 12px; border-radius: 6px; border: 1px solid #bbf7d0;">
-                                                        &#128172; Escribir por WhatsApp
-                                                    </a>
-                                                </td>
-                                                <!-- BOTÓN DE CORREO -->
-                                                <td valign="middle">
-                                                    <a href="mailto:contacto@netcity.solutions" style="display: inline-block; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 700; color: #2563eb; text-decoration: none; background-color: #eff6ff; padding: 7px 12px; border-radius: 6px; border: 1px solid #bfdbfe;">
-                                                        &#9993; Enviar correo
-                                                    </a>
-                                                </td>
-                                            </tr>
-                                        </table>
-                                    </td>
-                                </tr>
-                            </table>
-
-                        </td>
-                    </tr>
-
-                    <!-- PIE DE PÁGINA (LEGAL, PRIVACIDAD Y DESUSCRIPCIÓN) -->
-                    <tr>
-                        <td style="background-color: #0f172a; padding: 26px 40px; color: #94a3b8; font-family: 'Segoe UI', Helvetica, Arial, sans-serif; font-size: 12px; line-height: 18px;" class="mobile-padding">
-                            <p style="margin: 0 0 10px 0; color: #cbd5e1; font-weight: 600;">
-                                ELECTO &copy; 2026. Todos los derechos reservados.
-                            </p>
-                            <p style="margin: 0 0 12px 0; color: #94a3b8;">
-                                Este mensaje se dirige a personas con responsabilidades directivas y de coordinación territorial. Si no desea recibir más información técnica o propuestas de auditoría territorial, puede 
-                                <a href="https://electo.mx/baja?id=1" target="_blank" style="color: #38bdf8; text-decoration: underline;">darse de baja aquí</a>.
-                            </p>
-                            <p style="margin: 0; color: #64748b; font-size: 11px;">
-                                Identificador de envío confidencial: ELC-SEC1001-0001
-                            </p>
-                        </td>
-                    </tr>
-
-                </table>
-                <!-- FIN CONTENEDOR PRINCIPAL -->
-
-                <!--[if (gte mso 9)|(IE)]>
-                </td>
+                  <td width="78" class="dots" style="width:78px;background-color:#1d1d20;background-image:radial-gradient(circle,rgba(119,103,207,.75) 1px,transparent 1.6px);background-size:8px 8px;">&nbsp;</td>
+                  <td align="left" valign="bottom" style="padding:0 16px 0 6px;">
+                    <img src="email_assets/electo-logo.png" width="140" height="45" alt="ELECTO — plataforma de operación electoral" style="display:block;width:140px;height:45px;max-width:100%;">
+                  </td>
+                  <td width="48" style="width:48px;">&nbsp;</td>
                 </tr>
-                </table>
-                <![endif]-->
-
+              </table>
             </td>
-        </tr>
-    </table>
-
+          </tr>
+          <!-- Small intro line -->
+          <tr>
+            <td class="mobile-inset" style="padding:4px 88px 14px 88px;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:15px;letter-spacing:.1px;color:#e3e0e8;">
+              Electo es la plataforma integral de operación electoral de tu campaña.
+            </td>
+          </tr>
+          <!-- Campaign hero panel: gradient-backed table provides a solid-color fallback -->
+          <tr>
+            <td class="mobile-inset" style="padding:0 66px 0 66px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="gradient-border" style="width:100%;border-radius:27px;background-color:#25bcb9;background-image:linear-gradient(110deg,#22c9b7 0%,#278ecb 55%,#a056ed 100%);">
+                <tr>
+                  <td style="padding:5px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#25252d;border-radius:23px;">
+                      <tr>
+                        <td width="42%" valign="middle" align="center" style="width:42%;padding:10px 12px;font-size:0;line-height:0;">
+                          <img src="email_assets/campana.jpg" width="150" height="89" alt="Representante de campaña con traje, revisando información en un teléfono" style="display:block;width:150px;height:auto;max-width:100%;border-radius:20px;">
+                        </td>
+                        <td valign="middle" align="left" style="padding:8px 12px 8px 5px;font-family:Arial,Helvetica,sans-serif;">
+                          <div class="hero-title" style="font-size:15px;line-height:18px;font-weight:bold;color:#f5f3f8;">Toda tu campaña</div>
+                          <div style="font-size:11px;line-height:15px;color:#cfccd6;">En la palma de tu mano.</div>
+                        </td>
+                        <td width="12" style="width:12px;font-size:0;">&nbsp;</td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Product description -->
+          <tr>
+            <td class="mobile-inset" style="padding:15px 112px 13px 112px;font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:13px;color:#d5d1dc;">
+              <span style="font-size:23px;line-height:13px;color:#28bdd0;font-weight:bold;vertical-align:-3px;">›</span>&nbsp;
+              Electo es la plataforma que evalúa, asiste y ordena la operación de cualquier campaña política. Estructura territorial, mensajes y analítica en una sola plataforma, disponible en tu celular, tableta o computadora, desde cualquier lugar.
+            </td>
+          </tr>
+          <!-- Three pillars -->
+          <tr>
+            <td class="mobile-inset" style="padding:2px 76px 0 76px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" valign="top" class="pillar-cell" style="width:33.33%;padding:0 5px;font-family:Arial,Helvetica,sans-serif;">
+                    <img src="email_assets/estructura.png" width="45" height="34" alt="" style="display:block;margin:0 auto;width:45px;height:34px;">
+                    <div style="height:4px;line-height:4px;font-size:4px;">&nbsp;</div>
+                    <div class="pillar-title" style="font-size:9px;line-height:12px;color:#ddd9e5;">1. Estructura</div>
+                    <div class="pillar-copy" style="font-size:8px;line-height:10px;color:#bdb7c8;">Capacidad real de movilización y territorio. Se mapea el territorio y se configuran metas e indicadores desde el día uno.</div>
+                  </td>
+                  <td align="center" valign="top" class="pillar-cell" style="width:33.33%;padding:0 5px;font-family:Arial,Helvetica,sans-serif;">
+                    <img src="email_assets/operacion.png" width="52" height="34" alt="" style="display:block;margin:0 auto;width:52px;height:34px;">
+                    <div style="height:4px;line-height:4px;font-size:4px;">&nbsp;</div>
+                    <div class="pillar-title" style="font-size:9px;line-height:12px;color:#ddd9e5;">2. Operación</div>
+                    <div class="pillar-copy" style="font-size:8px;line-height:10px;color:#bdb7c8;">Tu campaña en tiempo real: evidencia en tiempo real desde tu celular, bajo una misma plataforma, con trazabilidad de captura de datos y comunicación directa dentro de la plataforma.</div>
+                  </td>
+                  <td align="center" valign="top" class="pillar-cell" style="width:33.33%;padding:0 5px;font-family:Arial,Helvetica,sans-serif;">
+                    <img src="email_assets/control.png" width="52" height="34" alt="" style="display:block;margin:0 auto;width:52px;height:34px;">
+                    <div style="height:4px;line-height:4px;font-size:4px;">&nbsp;</div>
+                    <div class="pillar-title" style="font-size:9px;line-height:12px;color:#ddd9e5;">3. Control</div>
+                    <div class="pillar-copy" style="font-size:8px;line-height:10px;color:#bdb7c8;">Visión clara de avance, simulación y toma de decisiones con datos: la analítica muestra qué funciona y qué no, para tu equipo y persona, para corregir a tiempo.</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Benefit tiles -->
+          <tr>
+            <td class="mobile-inset" style="padding:13px 66px 0 66px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td class="benefit-cell" width="25%" valign="top" style="width:25%;padding:0 5px 0 0;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="gradient-border" style="background-color:#27aebd;background-image:linear-gradient(120deg,#21c6b7,#4e79d8);border-radius:12px;">
+                      <tr><td style="padding:2px;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#292b3c;border-radius:10px;">
+                          <tr><td style="height:72px;padding:8px 6px;vertical-align:top;font-family:Arial,Helvetica,sans-serif;">
+                            <div class="benefit-title" style="font-size:11px;line-height:14px;font-weight:bold;color:#e8e5ee;">Facilita</div>
+                            <div class="benefit-copy" style="padding-top:4px;font-size:8px;line-height:10px;color:#d0cbd8;">Tu equipo reporta en segundos, sin papeles.</div>
+                          </td></tr>
+                        </table>
+                      </td></tr>
+                    </table>
+                  </td>
+                  <td class="benefit-cell" width="25%" valign="top" style="width:25%;padding:0 3px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="gradient-border" style="background-color:#7d63db;background-image:linear-gradient(120deg,#9b55e7,#278bc5);border-radius:12px;">
+                      <tr><td style="padding:2px;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#292b3c;border-radius:10px;">
+                          <tr><td style="height:72px;padding:8px 6px;vertical-align:top;font-family:Arial,Helvetica,sans-serif;">
+                            <div class="benefit-title" style="font-size:11px;line-height:14px;font-weight:bold;color:#e8e5ee;">Eficientiza</div>
+                            <div class="benefit-copy" style="padding-top:4px;font-size:8px;line-height:10px;color:#d0cbd8;">Ves dónde está el avance real y dónde no, para establecer estrategias integrales.</div>
+                          </td></tr>
+                        </table>
+                      </td></tr>
+                    </table>
+                  </td>
+                  <td class="benefit-cell" width="25%" valign="top" style="width:25%;padding:0 3px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="gradient-border" style="background-color:#27aebd;background-image:linear-gradient(120deg,#22c5bc,#476fd6);border-radius:12px;">
+                      <tr><td style="padding:2px;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#292b3c;border-radius:10px;">
+                          <tr><td style="height:72px;padding:8px 6px;vertical-align:top;font-family:Arial,Helvetica,sans-serif;">
+                            <div class="benefit-title" style="font-size:11px;line-height:14px;font-weight:bold;color:#e8e5ee;">Ahorra</div>
+                            <div class="benefit-copy" style="padding-top:4px;font-size:8px;line-height:10px;color:#d0cbd8;">Detectas simulación y dejas de pagar trabajo que no existe.</div>
+                          </td></tr>
+                        </table>
+                      </td></tr>
+                    </table>
+                  </td>
+                  <td class="benefit-cell" width="25%" valign="top" style="width:25%;padding:0 0 0 5px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="gradient-border" style="background-color:#279bc6;background-image:linear-gradient(120deg,#8d58e8,#159dd1);border-radius:12px;">
+                      <tr><td style="padding:2px;">
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#292b3c;border-radius:10px;">
+                          <tr><td style="height:72px;padding:8px 6px;vertical-align:top;font-family:Arial,Helvetica,sans-serif;">
+                            <div class="benefit-title" style="font-size:11px;line-height:14px;font-weight:bold;color:#e8e5ee;">Convence</div>
+                            <div class="benefit-copy" style="padding-top:4px;font-size:8px;line-height:10px;color:#d0cbd8;">Llegas a la reunión con evidencia, no con dichos.</div>
+                          </td></tr>
+                        </table>
+                      </td></tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Integration and assurance -->
+          <tr>
+            <td class="mobile-inset" align="center" style="padding:18px 92px 0;font-family:Arial,Helvetica,sans-serif;">
+              <div style="font-size:12px;line-height:19px;font-weight:bold;color:#ece9f0;">
+                <span style="display:inline-block;width:17px;height:17px;margin-right:5px;border-radius:50%;background-color:#a05ce9;color:#fff;font-size:12px;line-height:17px;text-align:center;vertical-align:middle;">✓</span>
+                Electo integra en un solo lugar
+              </div>
+              <div style="display:inline-block;margin:2px 0 8px;padding:2px 10px;border-radius:10px;background-color:#e2ecb9;color:#25251f;font-size:8px;line-height:11px;font-weight:bold;">Gestión, validación, seguimiento y control</div>
+              <p class="copy" style="margin:0;text-align:left;font-size:10px;line-height:14px;color:#c9c4d2;">
+                Electo hace verificación real de los simpatizantes a través de datos fidedignos y georreferencia, integrándose con trazabilidad por responsable y zona. Tú ves el avance en mapa y reportes, en tiempo real.
+              </p>
+            </td>
+          </tr>
+          <!-- CTA -->
+          <tr>
+            <td align="center" style="padding:27px 25px 0;">
+              <!--[if mso]>
+              <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://electo.mx/validar?ref=simulacion100?id=1" style="height:58px;v-text-anchor:middle;width:230px;" arcsize="50%" stroke="f" fillcolor="#22bdb8">
+                <w:anchorlock/><center style="color:#ffffff;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;">Conoce la Plataforma</center>
+              </v:roundrect>
+              <![endif]-->
+              <!--[if !mso]><!-->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="pill" style="margin:0 auto;border-radius:30px;background-color:#22bdb8;background-image:linear-gradient(105deg,#21c6b6 0%,#467bd5 56%,#a04fe8 100%);">
+                <tr><td align="center" style="padding:10px 23px;border-radius:30px;">
+                  <a href="https://electo.mx/validar?ref=simulacion100?id=1" target="_blank" style="display:block;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:14px;font-weight:bold;color:#ffffff;text-decoration:none;">Conoce la Plataforma</a>
+                  <div style="font-family:Arial,Helvetica,sans-serif;font-size:8px;line-height:11px;color:#f0ebf8;">Con nuestros expertos y sus más de 250<br>campañas de experiencia.</div>
+                </td></tr>
+              </table>
+              <div style="padding-top:8px;font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:13px;">
+                <a href="https://electo.mx/one-pager.pdf" target="_blank" style="color:#b7a6e8;text-decoration:underline;">Consulta la presentación de ELECTO</a>
+              </div>
+              <!--<![endif]-->
+            </td>
+          </tr>
+          <!-- Quote and signature -->
+          <tr>
+            <td class="mobile-inset" style="padding:30px 76px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr><td style="height:3px;font-size:0;line-height:0;background-color:#6f58a3;">&nbsp;</td></tr>
+                <tr><td align="center" style="padding:7px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:bold;color:#27b9d0;">
+                  &ldquo;Nosotros verificamos, tú decides con evidencia.&rdquo;
+                </td></tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:13px 20px 0;font-family:Arial,Helvetica,sans-serif;">
+              <div style="font-size:13px;line-height:17px;font-weight:bold;color:#e7e4ce;">Equipo Electo:</div>
+              <div style="font-size:10px;line-height:15px;color:#d4d0da;">Tecnología y Auditoría Territorial</div>
+            </td>
+          </tr>
+          <!-- Contact pills -->
+          <tr>
+            <td align="center" style="padding:14px 15px 37px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" class="pill" style="padding:0;border-radius:20px;background-color:#22bdb8;background-image:linear-gradient(105deg,#21c6b6,#9f51e7);">
+                    <a class="pill-link" href="https://wa.me/5215500000000?text=Hola%20quiero%20conocer%20la%20prueba%20piloto%20de%20ELECTO" target="_blank" style="display:block;padding:10px 15px;font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:12px;color:#fff;text-decoration:none;border-radius:20px;">&#9742;&nbsp; Escribir por Whatsapp</a>
+                  </td>
+                  <td style="width:9px;font-size:0;">&nbsp;</td>
+                  <td align="center" class="pill" style="padding:0;border-radius:20px;background-color:#22bdb8;background-image:linear-gradient(105deg,#21c6b6,#9f51e7);">
+                    <a class="pill-link" href="mailto:contacto@netcity.solutions" style="display:block;padding:10px 15px;font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:12px;color:#fff;text-decoration:none;border-radius:20px;">&#9993;&nbsp; Escribir por Email</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <!-- Rounded blue closing field -->
+          <tr>
+            <td style="height:64px;background-color:#216b9a;border-radius:30px 30px 0 0;font-size:0;line-height:0;">&nbsp;</td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:12px 24px 20px;background-color:#1d1d20;font-family:Arial,Helvetica,sans-serif;font-size:10px;line-height:15px;color:#8d8996;">
+              <p style="margin:0 0 7px;color:#aaa6b1;">ELECTO &copy; 2026. Todos los derechos reservados.</p>
+              <p style="margin:0 0 7px;">Este mensaje se dirige a personas con responsabilidades directivas y de coordinación territorial. Si no desea recibir más información, puede <a href="https://electo.mx/baja?id=1" target="_blank" style="color:#36bdcf;text-decoration:underline;">darse de baja aquí</a>.</p>
+              <p style="margin:0;font-size:9px;color:#716d79;">Identificador de envío confidencial: ELC-SEC1001-0001</p>
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
 </body>
 </html>
