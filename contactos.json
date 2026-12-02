@@ -23,7 +23,7 @@
     "municipio": "Monterrey",
     "seccional": 1240,
     "cargo": "Dieseñadora",
-    "es_prueba_real": 0,
+    "es_prueba_real": 1,
     "estado_envio": "PENDIENTE",
     "fecha_envio": null
   },
